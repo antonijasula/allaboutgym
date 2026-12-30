@@ -1,6 +1,7 @@
 services:
   spark-master:
-    image: spark:4.1.1-python3
+    build: ./spark
+    image: allaboutgym-spark:1.0
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master
     ports:
       - "8080:8080"
@@ -11,7 +12,8 @@ services:
       - interna_mreza
 
   spark-worker:
-    image: spark:4.1.1-python3
+    build: ./spark
+    image: allaboutgym-spark:1.0
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 1 --memory 1g spark://spark-master:7077
     depends_on:
       - spark-master
