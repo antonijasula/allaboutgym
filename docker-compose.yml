@@ -4,6 +4,9 @@ services:
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master
     ports:
       - "8080:8080"
+    volumes:
+      - ./data:/data
+      - ./spark_jobs:/spark_jobs
     networks:
       - interna_mreza
 
@@ -12,6 +15,9 @@ services:
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 1 --memory 1g spark://spark-master:7077
     depends_on:
       - spark-master
+    volumes:
+      - ./data:/data
+      - ./spark_jobs:/spark_jobs
     networks:
       - interna_mreza
 
